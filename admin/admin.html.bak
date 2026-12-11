@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Panel administrativo de Tacos Orientales.">
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Administración | Tacos Sistema</title>
+
+  <link rel="icon" href="../imagenes/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="../imagenes/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/admin.css">
+
+  <script type="module" src="../js/admin.js"></script>
+</head>
+
+<body class="pagina-admin">
+
+  <div class="admin-cargando" id="pantallaCarga" role="status">
+    <img src="../imagenes/logo.png" alt="Tacos Orientales">
+    <span class="cargando-circular"></span>
+    <p>Preparando tu panel administrativo...</p>
+  </div>
+
+  <div class="admin-aplicacion" id="adminAplicacion" hidden>
+
+    <div class="admin-overlay" id="sidebarOverlay" hidden></div>
+
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Navegación administrativa">
+
+      <div class="sidebar-marca">
+        <img src="../imagenes/logo.png" alt="Tacos Orientales">
+        <div class="sidebar-marca-texto">
+          <strong>TACOS <span>ORIENTALES</span></strong>
+          <small>SISTEMA ADMINISTRATIVO</small>
+        </div>
+        <button type="button" class="sidebar-cerrar" id="cerrarSidebar" aria-label="Cerrar menú">×</button>
+      </div>
+
+      <div class="sidebar-restaurante">
+        <span class="restaurante-indicador"></span>
+        <div>
+          <strong>Panel del propietario</strong>
+          <small>Administración general</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-navegacion" aria-label="Secciones del sistema">
+
+        <div class="sidebar-grupo">
+          <span class="sidebar-grupo-titulo">GENERAL</span>
+
+          <a href="#resumen" class="sidebar-enlace activo" data-seccion="resumen" aria-current="page">
+            <span class="sidebar-icono">▦</span>
+            <span>Resumen general</span>
+          </a>
+
+          <a href="#finanzas" class="sidebar-enlace" data-seccion="finanzas">
+            <span class="sidebar-icono">↗</span>
+            <span>Finanzas</span>
+          </a>
+
+          <a href="#pedidos" class="sidebar-enlace" data-seccion="pedidos">
+            <span class="sidebar-icono">▤</span>
+            <span>Pedidos</span>
+          </a>
+
+          <a href="#mesas" class="sidebar-enlace" data-seccion="mesas">
+            <span class="sidebar-icono">▧</span>
+            <span>Mesas</span>
+          </a>
+        </div>
+
+        <div class="sidebar-grupo">
+          <span class="sidebar-grupo-titulo">GESTIÓN</span>
+
+          <a href="#empleados" class="sidebar-enlace" data-seccion="empleados">
+            <span class="sidebar-icono">♙</span>
+            <span>Empleados</span>
+          </a>
+
+          <a href="#productividad" class="sidebar-enlace" data-seccion="productividad">
+            <span class="sidebar-icono">◈</span>
+            <span>Productividad</span>
+          </a>
+
+          <a href="#asistencias" class="sidebar-enlace" data-seccion="asistencias">
+            <span class="sidebar-icono">◷</span>
+            <span>Asistencias</span>
+            <span class="sidebar-proximamente">Pronto</span>
+          </a>
+
+          <a href="#productos" class="sidebar-enlace" data-seccion="productos">
+            <span class="sidebar-icono">◫</span>
+            <span>Productos y precios</span>
+          </a>
+
+          <a href="#inventario" class="sidebar-enlace" data-seccion="inventario">
+            <span class="sidebar-icono">▥</span>
+            <span>Inventario</span>
+            <span class="sidebar-proximamente">Pronto</span>
+          </a>
+        </div>
+
+        <div class="sidebar-grupo">
+          <span class="sidebar-grupo-titulo">CONTROL</span>
+
+          <a href="#caja" class="sidebar-enlace" data-seccion="caja">
+            <span class="sidebar-icono">▣</span>
+            <span>Caja y movimientos</span>
+          </a>
+
+          <a href="#reportes" class="sidebar-enlace" data-seccion="reportes">
+            <span class="sidebar-icono">▥</span>
+            <span>Reportes</span>
+          </a>
+
+          <a href="#historial" class="sidebar-enlace" data-seccion="historial">
+            <span class="sidebar-icono">◴</span>
+            <span>Historial y auditoría</span>
+          </a>
+
+          <a href="#configuracion" class="sidebar-enlace" data-seccion="configuracion">
+            <span class="sidebar-icono">⚙</span>
+            <span>Configuración</span>
+          </a>
+        </div>
+
+      </nav>
+
+      <div class="sidebar-pie">
+        <div class="sidebar-usuario">
+          <div class="sidebar-avatar" id="sidebarAvatar">AD</div>
+          <div class="sidebar-usuario-info">
+            <strong id="sidebarNombre">ADMINISTRADOR</strong>
+            <small>Administrador general</small>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-salir" id="botonCerrarSesion">
+          <span>↪</span>
+          Cerrar sesión
+        </button>
+      </div>
+
+    </aside>
+
+    <div class="admin-principal">
+
+      <header class="admin-header">
+        <div class="header-izquierda">
+          <button type="button" class="header-menu" id="abrirSidebar" aria-label="Abrir menú" aria-expanded="false" aria-controls="adminSidebar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <div class="header-ubicacion">
+            <span class="header-ruta">TACOS SISTEMA / ADMINISTRACIÓN</span>
+            <strong id="tituloHeader">Resumen general</strong>
+          </div>
+        </div>
+
+        <div class="header-derecha">
+          <span class="header-fecha" id="fechaActual"></span>
+
+          <button type="button" class="header-notificaciones" id="botonNotificaciones" aria-label="Notificaciones">
+            <span>♧</span>
+            <span class="notificacion-punto" id="notificacionPunto" hidden></span>
+          </button>
+
+          <div class="header-avatar" id="headerAvatar" title="Administrador">AD</div>
+        </div>
+      </header>
+
+      <main class="admin-contenido" id="contenidoPrincipal">
+
+        <section class="admin-seccion activa" id="seccion-resumen" data-titulo="Resumen general">
+
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">CENTRO DE CONTROL</span>
+              <h1>Bienvenido, <span id="nombreBienvenida">ADMINISTRADOR</span></h1>
+              <p>Supervisa la operación y el rendimiento de Tacos Orientales desde un solo lugar.</p>
+            </div>
+
+            <div class="pagina-acciones">
+              <button type="button" class="boton boton-secundario" id="botonActualizarResumen">
+                <span>↻</span>
+                Actualizar
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-alerta" id="alertaPrincipal" hidden></div>
+
+          <div class="resumen-filtros">
+            <div class="filtros-periodo" role="group" aria-label="Periodo del resumen">
+              <button type="button" class="filtro-periodo activo" data-periodo="hoy" aria-pressed="true">Hoy</button>
+              <button type="button" class="filtro-periodo" data-periodo="semana" aria-pressed="false">Semana</button>
+              <button type="button" class="filtro-periodo" data-periodo="mes" aria-pressed="false">Mes</button>
+              <button type="button" class="filtro-periodo" data-periodo="anio" aria-pressed="false">Año</button>
+              <button type="button" class="filtro-periodo" data-periodo="personalizado" aria-pressed="false">Personalizado</button>
+            </div>
+
+            <div class="filtro-fechas" id="filtroFechas" hidden>
+              <label>
+                Desde
+                <input type="date" id="fechaInicio">
+              </label>
+              <label>
+                Hasta
+                <input type="date" id="fechaFin">
+              </label>
+              <button type="button" class="boton boton-primario boton-pequeno" id="aplicarFechas">Aplicar</button>
+            </div>
+
+            <span class="periodo-descripcion" id="periodoDescripcion">Información de hoy</span>
+          </div>
+
+          <div class="metricas-grid">
+
+            <article class="metrica-tarjeta metrica-ingresos">
+              <div class="metrica-superior">
+                <span>Ingresos registrados</span>
+                <span class="metrica-icono">↗</span>
+              </div>
+              <strong class="metrica-valor" id="metricaIngresos">—</strong>
+              <p id="detalleIngresos">Sin información disponible</p>
+            </article>
+
+            <article class="metrica-tarjeta metrica-gastos">
+              <div class="metrica-superior">
+                <span>Gastos registrados</span>
+                <span class="metrica-icono">↘</span>
+              </div>
+              <strong class="metrica-valor" id="metricaGastos">—</strong>
+              <p id="detalleGastos">Sin información disponible</p>
+            </article>
+
+            <article class="metrica-tarjeta metrica-resultado">
+              <div class="metrica-superior">
+                <span>Resultado neto estimado</span>
+                <span class="metrica-icono">◈</span>
+              </div>
+              <strong class="metrica-valor" id="metricaResultado">—</strong>
+              <p>Ingresos menos gastos registrados</p>
+            </article>
+
+            <article class="metrica-tarjeta metrica-pedidos">
+              <div class="metrica-superior">
+                <span>Pedidos completados</span>
+                <span class="metrica-icono">▤</span>
+              </div>
+              <strong class="metrica-valor" id="metricaPedidos">—</strong>
+              <p id="detallePedidos">Sin información disponible</p>
+            </article>
+
+          </div>
+
+          <div class="resumen-secundario">
+
+            <article class="resumen-dato">
+              <span>Ticket promedio</span>
+              <strong id="ticketPromedio">—</strong>
+            </article>
+
+            <article class="resumen-dato">
+              <span>Mesas ocupadas</span>
+              <strong id="mesasOcupadas">—</strong>
+            </article>
+
+            <article class="resumen-dato">
+              <span>Pedidos pendientes</span>
+              <strong id="pedidosPendientes">—</strong>
+            </article>
+
+            <article class="resumen-dato">
+              <span>Entregas en curso</span>
+              <strong id="entregasCurso">—</strong>
+            </article>
+
+          </div>
+
+          <div class="dashboard-grid">
+
+            <article class="tarjeta dashboard-grafica">
+              <div class="tarjeta-encabezado">
+                <div>
+                  <h2 class="tarjeta-titulo">Movimiento financiero</h2>
+                  <p class="tarjeta-subtitulo">Comparación de ingresos y gastos del periodo</p>
+                </div>
+              </div>
+              <div class="tarjeta-cuerpo">
+                <div class="grafica-leyenda">
+                  <span><i class="leyenda-ingresos"></i> Ingresos</span>
+                  <span><i class="leyenda-gastos"></i> Gastos</span>
+                </div>
+                <div class="grafica-contenedor" id="graficaFinanciera">
+                  <div class="estado-vacio">
+                    <span class="estado-vacio-icono">▥</span>
+                    <strong>Sin movimientos registrados</strong>
+                    <p>La gráfica aparecerá cuando existan ingresos y gastos disponibles.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="tarjeta dashboard-operacion">
+              <div class="tarjeta-encabezado">
+                <div>
+                  <h2 class="tarjeta-titulo">Estado de operación</h2>
+                  <p class="tarjeta-subtitulo">Actividad actual del restaurante</p>
+                </div>
+              </div>
+
+              <div class="tarjeta-cuerpo">
+                <div class="operacion-lista">
+                  <div class="operacion-fila">
+                    <span class="operacion-indicador indicador-amarillo"></span>
+                    <span>Pendientes</span>
+                    <strong id="operacionPendientes">—</strong>
+                  </div>
+                  <div class="operacion-fila">
+                    <span class="operacion-indicador indicador-azul"></span>
+                    <span>En preparación</span>
+                    <strong id="operacionPreparacion">—</strong>
+                  </div>
+                  <div class="operacion-fila">
+                    <span class="operacion-indicador indicador-verde"></span>
+                    <span>Listos</span>
+                    <strong id="operacionListos">—</strong>
+                  </div>
+                  <div class="operacion-fila">
+                    <span class="operacion-indicador indicador-rojo"></span>
+                    <span>Cancelados</span>
+                    <strong id="operacionCancelados">—</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="dashboard-grid">
+
+            <article class="tarjeta">
+              <div class="tarjeta-encabezado">
+                <div>
+                  <h2 class="tarjeta-titulo">Pedidos recientes</h2>
+                  <p class="tarjeta-subtitulo">Últimas operaciones registradas</p>
+                </div>
+                <button type="button" class="enlace-accion" data-ir="pedidos">Ver todos →</button>
+              </div>
+
+              <div class="tabla-contenedor">
+                <table class="tabla">
+                  <thead>
+                    <tr>
+                      <th>Folio</th>
+                      <th>Responsable</th>
+                      <th>Total</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaPedidosRecientes">
+                    <tr>
+                      <td colspan="4" class="tabla-vacia">Todavía no hay pedidos para mostrar.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <div class="tarjeta-encabezado">
+                <div>
+                  <h2 class="tarjeta-titulo">Actividad del personal</h2>
+                  <p class="tarjeta-subtitulo">Operaciones realizadas por empleados</p>
+                </div>
+                <button type="button" class="enlace-accion" data-ir="productividad">Ver detalle →</button>
+              </div>
+
+              <div class="tarjeta-cuerpo" id="resumenProductividad">
+                <div class="estado-vacio">
+                  <span class="estado-vacio-icono">♙</span>
+                  <strong>Sin actividad disponible</strong>
+                  <p>Los registros aparecerán cuando los empleados comiencen a utilizar el sistema.</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="dashboard-grid">
+
+            <article class="tarjeta">
+              <div class="tarjeta-encabezado">
+                <div>
+                  <h2 class="tarjeta-titulo">Accesos operativos</h2>
+                  <p class="tarjeta-subtitulo">Elige en qué área deseas trabajar</p>
+                </div>
+              </div>
+
+              <div class="tarjeta-cuerpo">
+                <div class="modos-grid">
+                  <button type="button" class="modo-tarjeta" data-modo="mesero">
+                    <span class="modo-icono">▧</span>
+                    <strong>Mesero</strong>
+                    <small>Mesas y pedidos</small>
+                  </button>
+
+                  <button type="button" class="modo-tarjeta" data-modo="cocina">
+                    <span class="modo-icono">♨</span>
+                    <strong>Cocina</strong>
+                    <small>Preparación</small>
+                  </button>
+
+                  <button type="button" class="modo-tarjeta" data-modo="recepcion">
+                    <span class="modo-icono">☎</span>
+                    <strong>Recepción</strong>
+                    <small>Pedidos a domicilio</small>
+                  </button>
+
+                  <button type="button" class="modo-tarjeta" data-modo="repartidor">
+                    <span class="modo-icono">➜</span>
+                    <strong>Repartidor</strong>
+                    <small>Entregas y rutas</small>
+                  </button>
+                </div>
+                <p class="modos-nota">Tu cuenta conservará los permisos de administrador al cambiar de modo.</p>
+              </div>
+            </article>
+
+            <article class="tarjeta">
+              <div class="tarjeta-encabezado">
+                <div>
+                  <h2 class="tarjeta-titulo">Asistencias del personal</h2>
+                  <p class="tarjeta-subtitulo">Control de entradas, salidas y horarios</p>
+                </div>
+                <span class="etiqueta-estado estado-advertencia">Próximamente</span>
+              </div>
+
+              <div class="tarjeta-cuerpo">
+                <div class="asistencia-resumen">
+                  <div>
+                    <span>Presentes</span>
+                    <strong>—</strong>
+                  </div>
+                  <div>
+                    <span>Retardos</span>
+                    <strong>—</strong>
+                  </div>
+                  <div>
+                    <span>Ausencias</span>
+                    <strong>—</strong>
+                  </div>
+                </div>
+
+                <p class="modulo-nota">Este apartado se conectará al futuro registro de asistencia, utilizando las cuentas y nombres completos de los empleados.</p>
+              </div>
+            </article>
+
+          </div>
+
+        </section>
+
+        <section class="admin-seccion" id="seccion-finanzas" data-titulo="Finanzas" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">CONTROL FINANCIERO</span>
+              <h1>Finanzas</h1>
+              <p>Consulta ingresos, egresos y resultados del restaurante.</p>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="modulo-encabezado">
+              <h2>Ingresos y gastos</h2>
+              <p>Este módulo permitirá registrar gastos, consultar movimientos, aplicar filtros y analizar resultados reales.</p>
+            </div>
+            <div id="contenidoFinanzas" class="modulo-contenido">
+              <div class="estado-vacio">
+                <span class="estado-vacio-icono">↗</span>
+                <strong>Módulo financiero en preparación</strong>
+                <p>Próximamente podrás registrar y consultar todos los movimientos financieros.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-pedidos" data-titulo="Pedidos" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">OPERACIÓN</span>
+              <h1>Gestión de pedidos</h1>
+              <p>Consulta pedidos, folios, responsables, estados y totales.</p>
+            </div>
+          </div>
+          <div class="modulo-contenedor" id="contenidoPedidos">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">▤</span>
+              <strong>Sin pedidos registrados</strong>
+              <p>Los pedidos aparecerán cuando conectemos los módulos operativos.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-mesas" data-titulo="Mesas" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">SALÓN</span>
+              <h1>Control de mesas</h1>
+              <p>Supervisa la disponibilidad y el estado de las mesas.</p>
+            </div>
+          </div>
+          <div class="modulo-contenedor" id="contenidoMesas">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">▧</span>
+              <strong>Control de mesas en preparación</strong>
+              <p>Próximamente podrás consultar mesas disponibles, ocupadas y sus cuentas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-empleados" data-titulo="Empleados" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">PERSONAL</span>
+              <h1>Empleados</h1>
+              <p>Administra las cuentas, los puestos y el acceso del personal.</p>
+            </div>
+            <div class="pagina-acciones">
+              <button type="button" class="boton boton-primario" id="botonNuevoEmpleado" disabled>
+                + Nuevo empleado
+              </button>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="empleados-estadisticas">
+              <div><span>Total empleados</span><strong id="totalEmpleados">—</strong></div>
+              <div><span>Activos</span><strong id="empleadosActivos">—</strong></div>
+              <div><span>Inactivos</span><strong id="empleadosInactivos">—</strong></div>
+            </div>
+
+            <div class="tabla-contenedor">
+              <table class="tabla">
+                <thead>
+                  <tr>
+                    <th>Nombre completo</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaEmpleados">
+                  <tr>
+                    <td colspan="5" class="tabla-vacia">La gestión de empleados se habilitará próximamente.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-productividad" data-titulo="Productividad" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">RENDIMIENTO</span>
+              <h1>Productividad del personal</h1>
+              <p>Consulta el desempeño de cada empleado según las tareas completadas.</p>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="productividad-categorias">
+              <div><strong>Meseros</strong><span>Pedidos tomados y cuentas atendidas</span></div>
+              <div><strong>Cocina</strong><span>Preparaciones completadas</span></div>
+              <div><strong>Recepción</strong><span>Pedidos registrados</span></div>
+              <div><strong>Repartidores</strong><span>Entregas completadas</span></div>
+            </div>
+
+            <div class="estado-vacio" id="contenidoProductividad">
+              <span class="estado-vacio-icono">◈</span>
+              <strong>Sin estadísticas de productividad</strong>
+              <p>Los indicadores se calcularán a partir de las operaciones reales de cada empleado.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-asistencias" data-titulo="Asistencias" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">CONTROL DE PERSONAL</span>
+              <h1>Asistencias</h1>
+              <p>Registro de entradas, salidas, retardos, faltas y horarios.</p>
+            </div>
+            <span class="etiqueta-estado estado-advertencia">Próximamente</span>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">◷</span>
+              <strong>Espacio reservado para asistencias</strong>
+              <p>Este módulo utilizará el perfil de cada empleado para registrar automáticamente su nombre completo y vincular sus entradas y salidas.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-productos" data-titulo="Productos y precios" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">CATÁLOGO</span>
+              <h1>Productos y precios</h1>
+              <p>Administra el menú, las categorías, los precios y la disponibilidad.</p>
+            </div>
+            <div class="pagina-acciones">
+              <button type="button" class="boton boton-primario" id="botonNuevoProducto" disabled>+ Nuevo producto</button>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor" id="contenidoProductos">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">◫</span>
+              <strong>Catálogo administrativo en preparación</strong>
+              <p>Próximamente podrás administrar los productos que utilizarán los empleados al crear pedidos.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-inventario" data-titulo="Inventario" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">INSUMOS</span>
+              <h1>Inventario</h1>
+              <p>Control de existencias, compras, consumo y mermas.</p>
+            </div>
+            <span class="etiqueta-estado estado-advertencia">Próximamente</span>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">▥</span>
+              <strong>Inventario en preparación</strong>
+              <p>Este espacio estará disponible cuando desarrollemos el control de insumos.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-caja" data-titulo="Caja y movimientos" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">CONTROL DE EFECTIVO</span>
+              <h1>Caja y movimientos</h1>
+              <p>Controla aperturas, cierres, cobros y movimientos de caja.</p>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">▣</span>
+              <strong>Control de caja en preparación</strong>
+              <p>Próximamente podrás consultar turnos, formas de pago y conciliaciones.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-reportes" data-titulo="Reportes" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">ANÁLISIS</span>
+              <h1>Reportes</h1>
+              <p>Genera reportes financieros, operativos y de personal.</p>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">▥</span>
+              <strong>Reportes en preparación</strong>
+              <p>Los reportes estarán disponibles cuando conectemos los registros correspondientes.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-historial" data-titulo="Historial y auditoría" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">SEGURIDAD</span>
+              <h1>Historial y auditoría</h1>
+              <p>Consulta las operaciones y modificaciones importantes realizadas en el sistema.</p>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="estado-vacio">
+              <span class="estado-vacio-icono">◴</span>
+              <strong>Historial en preparación</strong>
+              <p>Registraremos las operaciones relevantes junto con el usuario responsable.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="admin-seccion" id="seccion-configuracion" data-titulo="Configuración" hidden>
+          <div class="pagina-encabezado">
+            <div>
+              <span class="pagina-etiqueta">PREFERENCIAS</span>
+              <h1>Configuración</h1>
+              <p>Administra los datos generales y las preferencias del restaurante.</p>
+            </div>
+          </div>
+
+          <div class="modulo-contenedor">
+            <div class="configuracion-datos">
+              <div>
+                <span>Restaurante</span>
+                <strong>TACOS ORIENTALES</strong>
+              </div>
+              <div>
+                <span>Ubicación</span>
+                <strong>RÍO GRANDE, OAXACA</strong>
+              </div>
+              <div>
+                <span>Sistema</span>
+                <strong>TACOS-SISTEMA</strong>
+              </div>
+            </div>
+            <p class="modulo-nota">La edición de estos datos y otras preferencias se habilitará cuando construyamos el módulo de configuración.</p>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="admin-footer">
+        <span>© <span id="anioSistema"></span> Tacos Orientales</span>
+        <span>Sistema de gestión interna</span>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <div class="modal-admin" id="modalNotificaciones" hidden>
+    <div class="modal-admin-fondo" data-cerrar-modal></div>
+    <section class="modal-admin-contenido" role="dialog" aria-modal="true" aria-labelledby="tituloNotificaciones">
+      <div class="modal-admin-encabezado">
+        <h2 id="tituloNotificaciones">Notificaciones</h2>
+        <button type="button" id="cerrarNotificaciones" aria-label="Cerrar notificaciones">×</button>
+      </div>
+      <div class="modal-admin-cuerpo">
+        <div class="estado-vacio">
+          <span class="estado-vacio-icono">♧</span>
+          <strong>Sin notificaciones</strong>
+          <p>Los avisos aparecerán cuando estén disponibles los módulos operativos.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

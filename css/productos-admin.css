@@ -1,0 +1,349 @@
+#modalProductoCatalogo {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding: 24px !important;
+  background: rgba(6, 24, 15, .76) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+#modalProductoCatalogo[hidden] {
+  display: none !important;
+}
+
+#modalProductoCatalogo > div {
+  width: min(100%, 620px) !important;
+  max-width: 620px !important;
+  max-height: calc(100dvh - 48px);
+  margin: auto !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px !important;
+  background: #fff !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .28);
+}
+
+#tituloFormularioProducto {
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 25px 30px 21px;
+  background: linear-gradient(125deg, #102f20, #215c39);
+  color: #fff !important;
+  font-family: Outfit, sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -.6px;
+}
+
+#formProductoCatalogo {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px !important;
+  margin: 0 !important;
+  padding: 26px 30px 30px;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #a8c4b0 transparent;
+}
+
+#formProductoCatalogo > label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #263b2e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#formProductoCatalogo > label:first-child,
+#formProductoCatalogo > label:nth-child(4),
+#formProductoCatalogo > label:nth-child(5),
+#contenedorVistaPrevia,
+#formProductoCatalogo > label:has(#disponibleProducto),
+#estadoCargaImagen,
+#formProductoCatalogo > div:last-child {
+  grid-column: 1 / -1;
+}
+
+#formProductoCatalogo input:not([type="checkbox"]),
+#formProductoCatalogo textarea {
+  width: 100% !important;
+  min-height: 46px;
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border: 1px solid #d6e1d8 !important;
+  border-radius: 11px !important;
+  background: #f7faf8 !important;
+  color: #152c1e !important;
+  font: 500 14px "DM Sans", sans-serif;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+
+#formProductoCatalogo textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+#formProductoCatalogo input:not([type="checkbox"]):focus,
+#formProductoCatalogo textarea:focus {
+  border-color: #19a35a !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 4px rgba(25, 163, 90, .12);
+}
+
+#imagenProducto {
+  min-height: 70px !important;
+  padding: 20px !important;
+  border: 2px dashed #a9cdb6 !important;
+  border-radius: 13px !important;
+  background: #f0f8f2 !important;
+  cursor: pointer;
+}
+
+#imagenProducto::file-selector-button {
+  padding: 10px 15px;
+  margin-right: 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #d8efdf;
+  color: #175832;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#contenedorVistaPrevia {
+  padding: 12px !important;
+  border: 1px solid #d9e8dd !important;
+  border-radius: 13px !important;
+  background: #f7faf8;
+}
+
+#vistaPreviaProducto {
+  width: 100%;
+  max-height: 240px !important;
+  object-fit: contain;
+  border-radius: 9px;
+}
+
+#formProductoCatalogo > label:has(#disponibleProducto) {
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 15px 17px;
+  border: 1px solid #d9e8dd;
+  border-radius: 12px;
+  background: #f0f8f2;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#disponibleProducto {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #13934d;
+}
+
+#formProductoCatalogo > div:last-child {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 12px !important;
+  padding-top: 20px;
+  border-top: 1px solid #e5ede7;
+}
+
+#cancelarProducto,
+#guardarProductoCatalogo {
+  min-height: 46px;
+  padding: 12px 23px !important;
+  border-radius: 11px !important;
+  font: 800 14px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+
+#cancelarProducto {
+  border: 1px solid #d6e1d8 !important;
+  background: #f4f7f5 !important;
+  color: #34503e !important;
+}
+
+#guardarProductoCatalogo {
+  border: 1px solid #0b8d44 !important;
+  background: linear-gradient(135deg, #079c49, #08763b) !important;
+  color: #fff !important;
+}
+
+#cancelarProducto:hover,
+#guardarProductoCatalogo:hover {
+  transform: translateY(-1px);
+}
+
+#guardarProductoCatalogo:disabled,
+#cancelarProducto:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+#estadoCargaImagen {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #eef9f0;
+}
+
+@media (max-width: 640px) {
+  #modalProductoCatalogo {
+    align-items: flex-end !important;
+    padding: 0 !important;
+  }
+
+  #modalProductoCatalogo > div {
+    width: 100% !important;
+    max-width: none !important;
+    max-height: 94dvh;
+    margin: auto 0 0 !important;
+    border-radius: 22px 22px 0 0 !important;
+  }
+
+  #tituloFormularioProducto {
+    padding: 22px 20px 19px;
+    font-size: 22px;
+  }
+
+  #formProductoCatalogo {
+    grid-template-columns: 1fr;
+    gap: 16px !important;
+    padding: 20px;
+  }
+
+  #formProductoCatalogo > label,
+  #contenedorVistaPrevia,
+  #estadoCargaImagen,
+  #formProductoCatalogo > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  #formProductoCatalogo > div:last-child {
+    position: sticky;
+    bottom: -20px;
+    z-index: 2;
+    margin: 0 -20px -20px;
+    padding: 15px 20px calc(15px + env(safe-area-inset-bottom));
+    background: #fff;
+    box-shadow: 0 -8px 25px rgba(20, 50, 30, .06);
+  }
+
+  #cancelarProducto,
+  #guardarProductoCatalogo {
+    flex: 1;
+    padding: 12px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #modalProductoCatalogo *,
+  #modalProductoCatalogo *::before,
+  #modalProductoCatalogo *::after {
+    transition: none !important;
+  }
+}
+/* TACOS_CATALOGO_GRID_INICIO */
+
+#seccionProductos .productos-grid,
+#seccionProductos .catalogo-grid,
+#seccionProductos .grid-productos,
+#seccionProductos .lista-productos,
+#listaProductos,
+#contenedorProductos,
+#gridProductos {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 14px !important;
+}
+
+#seccionProductos .productos-grid > *,
+#seccionProductos .catalogo-grid > *,
+#seccionProductos .grid-productos > *,
+#seccionProductos .lista-productos > *,
+#listaProductos > *,
+#contenedorProductos > *,
+#gridProductos > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  overflow: hidden;
+  border: 1px solid #e1e9e3 !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  box-shadow: 0 3px 12px rgba(16, 48, 29, .045);
+}
+
+#seccionProductos .productos-grid img,
+#seccionProductos .catalogo-grid img,
+#seccionProductos .grid-productos img,
+#seccionProductos .lista-productos img,
+#listaProductos img,
+#contenedorProductos img,
+#gridProductos img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+#seccionProductos .productos-grid button,
+#seccionProductos .catalogo-grid button,
+#seccionProductos .grid-productos button,
+#seccionProductos .lista-productos button,
+#listaProductos button,
+#contenedorProductos button,
+#gridProductos button {
+  min-width: 0;
+  font-size: 11px;
+  border-radius: 8px;
+}
+
+@media (min-width: 700px) and (max-width: 1199px) {
+  #seccionProductos .productos-grid,
+  #seccionProductos .catalogo-grid,
+  #seccionProductos .grid-productos,
+  #seccionProductos .lista-productos,
+  #listaProductos,
+  #contenedorProductos,
+  #gridProductos {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 699px) {
+  #seccionProductos .productos-grid,
+  #seccionProductos .catalogo-grid,
+  #seccionProductos .grid-productos,
+  #seccionProductos .lista-productos,
+  #listaProductos,
+  #contenedorProductos,
+  #gridProductos {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* TACOS_CATALOGO_GRID_FIN */

@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Acceso al sistema interno de Tacos Orientales.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Iniciar sesión | Tacos Sistema</title>
+
+  <link rel="icon" href="imagenes/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="imagenes/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/login.css">
+
+  <script type="module" src="js/login.js"></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#06291c"><script type="module" src="js/pwa.js"></script></head>
+
+<body>
+  <main class="acceso">
+
+    <section class="acceso-presentacion" aria-label="Bienvenida a Tacos Sistema">
+      <div class="presentacion-fondo"></div>
+
+      <div class="presentacion-contenido">
+        <div class="presentacion-marca">
+          <img src="imagenes/logo.png" alt="Tacos Orientales">
+          <div>
+            <strong>TACOS <span>ORIENTALES</span></strong>
+            <small>SISTEMA DE GESTIÓN</small>
+          </div>
+        </div>
+
+        <div class="presentacion-mensaje">
+          <span class="presentacion-etiqueta">
+            <span class="estado-punto"></span>
+            PLATAFORMA INTERNA
+          </span>
+
+          <h1>
+            TODO TU<br>
+            RESTAURANTE.<br>
+            <span>UN SOLO SISTEMA.</span>
+          </h1>
+
+          <p>
+            Administración, pedidos, cocina, mesas y entregas
+            conectados en una misma plataforma.
+          </p>
+
+          <div class="presentacion-caracteristicas">
+            <div>
+              <span class="caracteristica-icono">✓</span>
+              <span>Gestión organizada</span>
+            </div>
+            <div>
+              <span class="caracteristica-icono">✓</span>
+              <span>Información en tiempo real</span>
+            </div>
+            <div>
+              <span class="caracteristica-icono">✓</span>
+              <span>Acceso por empleado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="presentacion-pie">
+          <span>RÍO GRANDE, OAXACA</span>
+          <span>DONDE EL SABOR Y LA CALIDAD NOS DISTINGUEN</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="acceso-formulario-seccion">
+      <div class="acceso-formulario-contenedor">
+
+        <div class="acceso-logo-movil">
+          <img src="imagenes/logo.png" alt="Tacos Orientales">
+          <div>
+            <strong>TACOS ORIENTALES</strong>
+            <span>SISTEMA INTERNO</span>
+          </div>
+        </div>
+
+        <div class="formulario-encabezado">
+          <span class="formulario-etiqueta">BIENVENIDO DE NUEVO</span>
+          <h2>Iniciar sesión<span>.</span></h2>
+          <p>
+            Ingresa tus credenciales para acceder
+            a tu espacio de trabajo.
+          </p>
+        </div>
+
+        <form id="formLogin" class="formulario-login" novalidate>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+
+            <div class="campo-control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+
+              <input
+                type="email"
+                id="correo"
+                name="correo"
+                placeholder="correo@ejemplo.com"
+                autocomplete="username"
+                inputmode="email"
+                spellcheck="false"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="campo">
+            <div class="campo-etiquetas">
+              <label for="contrasena">Contraseña</label>
+            </div>
+
+            <div class="campo-control">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="11" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+              </svg>
+
+              <input
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                placeholder="Ingresa tu contraseña"
+                autocomplete="current-password"
+                minlength="6"
+                required
+              >
+
+              <button
+                type="button"
+                class="mostrar-contrasena"
+                id="mostrarContrasena"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >
+                <svg id="iconoMostrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="mensajeLogin"
+            class="mensaje-login"
+            role="alert"
+            aria-live="polite"
+            hidden
+          ></div>
+
+          <button
+            type="submit"
+            class="boton-ingresar"
+            id="botonIngresar"
+          >
+            <span id="textoIngresar">Ingresar al sistema</span>
+            <span class="boton-flecha" id="flechaIngresar">→</span>
+            <span class="boton-cargando" id="cargandoIngresar" hidden></span>
+          </button>
+
+        </form>
+
+        <div class="acceso-ayuda">
+          <div class="ayuda-icono">i</div>
+          <p>
+            ¿No tienes acceso o necesitas recuperar tu cuenta?
+            Comunícate con el administrador del restaurante.
+          </p>
+        </div>
+
+        <div class="acceso-pie">
+          <span>© <span id="anioActual"></span> Tacos Orientales</span>
+          <span>Acceso exclusivo para personal autorizado</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
