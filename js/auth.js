@@ -235,7 +235,7 @@ function validarPerfilEmpleado(uid, datos, correoAuth) {
     );
   }
 
-  const validacion = validarNombreCompleto(datos.nombre);
+  const validacion = validarNombreCompleto(datos.nombre || datos.nombreCompleto);
 
   if (!validacion.valido) {
     throw new Error(
