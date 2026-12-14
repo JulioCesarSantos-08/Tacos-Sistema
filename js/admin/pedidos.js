@@ -12,6 +12,7 @@ let pedidosActivos = new Map();
 let comandasMesero = [];
 let vistaOperativa = "listos";
 let filtroMesa = "";
+let cobrando = false;
 const $ = id => document.getElementById(id);
 const dinero = n => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(n);
 const escapar = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -218,7 +219,7 @@ function pintarTablero() {
   if (vistaOperativa === "cuentas") {
     el.innerHTML = cuentas.map(m => {
       const p = pedidosActivos.get(m.pedidoActivoId);
-      return `<article class="tp-servicio-card"><div><strong>${escapar(m.nombre)}</strong><small>Folio ${escapar(p.folio || p.id.slice(0,8))} · Cuenta compartida</small></div><b>${dinero(Number(p.total)||0)}</b><div class="tp-servicio-acciones"><button type="button" data-abrir-mesa="${escapar(m.id)}">Ver cuenta</button><button type="button" data-imprimir-cuenta="${escapar(m.id)}">Imprimir precuenta</button></div></article>`;
+      return `<article class="tp-servicio-card"><div><strong>${escapar(m.nombre)}</strong><small>Folio ${escapar(p.folio || p.id.slice(0,8))} · Cuenta compartida</small></div><b>${dinero(Number(p.total)||0)}</b><div class="tp-servicio-acciones"><button type="button" data-abrir-mesa="${escapar(m.id)}">Ver cuenta</button><button type="button" data-imprimir-cuenta="${escapar(m.id)}">Imprimir precuenta</button><button type="button" data-cobrar-mesa="${escapar(m.id)}">Cobrar y cerrar</button></div></article>`;
     }).join("") || '<p>No hay cuentas abiertas.</p>';
     return;
   }
@@ -248,6 +249,79 @@ async function entregarComanda(id) {
   } finally {
     if (boton) boton.disabled = false;
   }
+}
+
+function modalCobro(mesaId) {
+  const mesa = mesasConCuenta().find(m => m.id === mesaId);
+  const pedido = mesa && pedidosActivos.get(mesa.pedidoActivoId);
+  if (!pedido) return aviso("La cuenta ya no está abierta.", true);
+  const total = Number(pedido.total);
+  if (!Number.isFinite(total) || total <= 0) return aviso("El total de la cuenta no es válido.", true);
+  if (document.getElementById("tpModalCobro")) return;
+  const modal = document.createElement("dialog");
+  modal.id = "tpModalCobro";
+  modal.innerHTML = `<form id="tpFormularioCobro" style="display:grid;gap:12px;min-width:min(82vw,330px);color:#143923"><h2 style="margin:0">Cobrar ${escapar(mesa.nombre)}</h2><p>Folio ${escapar(pedido.folio || pedido.id)} · <strong>${dinero(total)}</strong></p><label>Método de pago<select id="tpMetodoCobro" required><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></label><label id="tpFilaRecibido">Efectivo recibido<input id="tpRecibidoCobro" type="number" inputmode="decimal" min="0" step="0.01" value="${total.toFixed(2)}" required></label><p id="tpCambioCobro" style="font-weight:800">Cambio: $0.00</p><p id="tpErrorCobro" style="color:#b42318" role="alert"></p><button id="tpConfirmarCobro" type="submit" style="padding:13px;background:#087d3a;color:#fff;border:0;border-radius:9px;font-weight:800">Confirmar pago y liberar mesa</button><button type="button" id="tpCancelarCobro" style="padding:12px;border:1px solid #aaa;border-radius:9px">Cancelar</button></form>`;
+  modal.style.cssText="border:1px solid #c7dccd;border-radius:18px;padding:24px;max-width:94vw;box-shadow:0 12px 45px #0005";
+  document.body.appendChild(modal);
+  const metodo = modal.querySelector("#tpMetodoCobro");
+  const recibido = modal.querySelector("#tpRecibidoCobro");
+  const cambio = modal.querySelector("#tpCambioCobro");
+  const fila = modal.querySelector("#tpFilaRecibido");
+  const error = modal.querySelector("#tpErrorCobro");
+  function actualizar() {
+    const efectivo = metodo.value === "efectivo";
+    fila.hidden = !efectivo;
+    recibido.required = efectivo;
+    const monto = efectivo ? Number(recibido.value) : total;
+    cambio.textContent = efectivo ? `Cambio: ${dinero(Math.max(0,monto-total))}` : "Pago exacto";
+  }
+  metodo.addEventListener("change", actualizar);
+  recibido.addEventListener("input", actualizar);
+  modal.querySelector("#tpCancelarCobro").addEventListener("click",()=>modal.close());
+  modal.addEventListener("close",()=>modal.remove());
+  modal.querySelector("form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (cobrando) return;
+    const forma = metodo.value;
+    const monto = forma === "efectivo" ? Number(recibido.value) : total;
+    if (!Number.isFinite(monto) || monto < total || monto > 10000000) {error.textContent="El importe recibido debe cubrir el total.";return;}
+    const boton = modal.querySelector("#tpConfirmarCobro");
+    cobrando=true;boton.disabled=true;error.textContent="";
+    try {
+      const recibo = await runTransaction(db, async tx => {
+        const mesaRef=doc(db,"mesas",mesaId), pedidoRef=doc(db,"pedidos",pedido.id), ventaRef=doc(db,"ventas",pedido.id);
+        const [mesaSnap,pedidoSnap,ventaSnap]=await Promise.all([tx.get(mesaRef),tx.get(pedidoRef),tx.get(ventaRef)]);
+        if (!mesaSnap.exists() || mesaSnap.data().pedidoActivoId !== pedido.id || mesaSnap.data().estado !== "ocupada") throw new Error("Esta mesa ya fue liberada o cambió de cuenta.");
+        if (!pedidoSnap.exists() || ["cobrado","completado","cancelado"].includes(pedidoSnap.data().estado)) throw new Error("La cuenta ya está cerrada.");
+        if (ventaSnap.exists()) throw new Error("Ya existe una venta registrada para este pedido.");
+        const actual=pedidoSnap.data();
+        const totalActual=Math.round(Number(actual.total)*100);
+        if (!Number.isSafeInteger(totalActual) || totalActual<=0 || totalActual!==Math.round(total*100)) throw new Error("El total cambió. Abre de nuevo el cobro.");
+        const cambioCentavos=Math.round(monto*100)-totalActual;
+        if (cambioCentavos<0) throw new Error("El pago es insuficiente.");
+        const base={pedidoId:pedido.id,folio:actual.folio||pedido.id.slice(0,8).toUpperCase(),mesaId,mesaNombre:mesaSnap.data().nombre||mesa.nombre,items:actual.items||[],total:totalActual/100,metodoPago:forma,formaPago:forma,recibido:Math.round(monto*100)/100,cambio:cambioCentavos/100,cobradoPor:auth.currentUser.uid,cobradoEn:serverTimestamp(),estado:"cobrada",tipo:"mesa"};
+        tx.set(ventaRef,base);
+        tx.update(pedidoRef,{estado:"cobrado",metodoPago:forma,ventaId:ventaRef.id,cobradoPor:auth.currentUser.uid,cobradoEn:serverTimestamp(),actualizadoEn:serverTimestamp()});
+        tx.update(mesaRef,{estado:"disponible",pedidoActivoId:null,actualizadoEn:serverTimestamp(),actualizadoPor:auth.currentUser.uid});
+        return base;
+      });
+      modal.close();
+      aviso(`Cobro confirmado: ${recibo.folio} · ${dinero(recibo.total)}. Mesa liberada.`);
+      imprimirTicketPagado(recibo);
+    } catch(e) {error.textContent=e.message;aviso(`No se pudo cobrar: ${e.message}`,true);}
+    finally {cobrando=false;boton.disabled=false;}
+  });
+  actualizar();modal.showModal();
+}
+
+function imprimirTicketPagado(venta) {
+  const ventana=window.open("","_blank","width=460,height=800");
+  if (!ventana) return aviso("Pago registrado. Permite ventanas emergentes para ver el ticket.");
+  const logo=new URL("../../imagenes/logo.png",import.meta.url).href;
+  const filas=(venta.items||[]).map(i=>`<tr><td>${escapar(i.cantidad)} × ${escapar(i.nombre)}</td><td style="text-align:right">${dinero(Number(i.subtotal)||0)}</td></tr>`).join("");
+  const texto=`TACOS ORIENTALES%0ARecibo ${encodeURIComponent(venta.folio)}%0AMesa ${encodeURIComponent(venta.mesaNombre)}%0ATotal ${encodeURIComponent(dinero(venta.total))}%0APago: ${encodeURIComponent(venta.metodoPago)}%0A¡Gracias por su visita!`;
+  ventana.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recibo ${escapar(venta.folio)}</title><style>body{font:13px Arial;background:#eaf1eb;padding:18px;color:#122b1d}.ticket{background:white;max-width:330px;margin:auto;padding:24px;box-shadow:0 4px 22px #0002}.logo{display:block;width:80px;margin:auto}h2,p{text-align:center}table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px dashed #aaa}.total{font-size:20px;font-weight:900;display:flex;justify-content:space-between;margin:18px 0}.acciones{display:flex;justify-content:center;gap:12px;margin:20px}.acciones a,.acciones button{background:#087d3a;color:white;padding:12px;border:0;border-radius:8px;text-decoration:none;font-weight:700}@media print{body{background:white;padding:0}.ticket{box-shadow:none;width:72mm;padding:3mm}.acciones{display:none}@page{size:80mm auto;margin:3mm}}</style></head><body><div class="ticket"><img class="logo" src="${escapar(logo)}"><h2>TACOS ORIENTALES</h2><p>Frente a las Canchas Gemelas<br>Río Grande, Oaxaca<br>954 204 5949 · 954 203 9949</p><hr><p><strong>RECIBO PAGADO</strong><br>Folio ${escapar(venta.folio)}<br>${escapar(venta.mesaNombre)}<br>${new Date().toLocaleString("es-MX")}</p><table>${filas}</table><div class="total"><span>TOTAL</span><span>${dinero(venta.total)}</span></div><p>Pago: ${escapar(venta.metodoPago)}<br>Recibido: ${dinero(venta.recibido)}<br>Cambio: ${dinero(venta.cambio)}</p><p>¡Gracias por tu visita!</p></div><div class="acciones"><button onclick="window.print()">Imprimir</button><a target="_blank" rel="noopener" href="https://wa.me/?text=${texto}">Compartir datos por WhatsApp</a></div></body></html>`);
+  ventana.document.close();
 }
 
 function imprimirPrecuenta(mesaId) {
@@ -289,6 +363,8 @@ function inicializarTablero() {
     if(a){$("tpMesa").value=a.dataset.abrirMesa;mostrarCuenta();pintarAvisosCocina();$("tpMesa").scrollIntoView({behavior:"smooth",block:"center"});return;}
     const i=ev.target.closest("[data-imprimir-cuenta]");
     if(i){imprimirPrecuenta(i.dataset.imprimirCuenta);return;}
+    const cobro=ev.target.closest("[data-cobrar-mesa]");
+    if(cobro){modalCobro(cobro.dataset.cobrarMesa);return;}
     const e=ev.target.closest("[data-entregar]");
     if(e) entregarComanda(e.dataset.entregar);
   });
