@@ -39,7 +39,7 @@ async function cobrar(id){
    const actual=snap.data();if(actual.cobrado||venta.exists())throw Error('Este pedido ya fue cobrado.');
    if(actual.estado==='cancelado')throw Error('No se puede cobrar un pedido cancelado.');
    const t=Number(actual.total);if(!Number.isFinite(t)||t<0||Math.abs(t-totalPago)>0.001)throw Error('El total cambió. Actualiza la pantalla antes de cobrar.');
-   tx.set(ventaRef,{tipo:'pedidoDomicilio',origen:'recepcion',pedidoId:id,folio:actual.folio||p.folio,total:t,subtotal:Number(actual.subtotal)||0,costoEnvio:Number(actual.costoEnvio)||0,metodoPago:normal,efectivoRecibido:recibido,cambio:Math.round((recibido-t)*100)/100,creadoEn:serverTimestamp(),cobradoPor:auth.currentUser.uid});
+   tx.set(ventaRef,{tipo:'pedidoDomicilio',origen:'recepcion',pedidoId:id,folio:actual.folio||p.folio,total:t,subtotal:Number(actual.subtotal)||0,costoEnvio:Number(actual.costoEnvio)||0,metodoPago:normal,efectivoRecibido:recibido,cambio:Math.round((recibido-t)*100)/100,creadoEn:serverTimestamp(),cobradoEn:serverTimestamp(),estado:'cobrada',cobradoPor:auth.currentUser.uid});
    tx.update(ref,{cobrado:true,metodoPago:normal,efectivoRecibido:recibido,cambio:Math.round((recibido-t)*100)/100,pagadoEn:serverTimestamp(),cobradoPor:auth.currentUser.uid,ventaId:ventaRef.id});
   });
   mensaje('Cobro registrado correctamente. Puedes imprimir el ticket.');
