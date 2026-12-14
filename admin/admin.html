@@ -651,17 +651,13 @@
             <div>
               <span class="pagina-etiqueta">CONTROL DE EFECTIVO</span>
               <h1>Caja y movimientos</h1>
-              <p>Controla aperturas, cierres, cobros y movimientos de caja.</p>
+              <p>Consulta ventas cobradas, métodos de pago y exporta el corte para Excel.</p>
             </div>
           </div>
-
-          <div class="modulo-contenedor">
-            <div class="estado-vacio">
-              <span class="estado-vacio-icono">▣</span>
-              <strong>Control de caja en preparación</strong>
-              <p>Próximamente podrás consultar turnos, formas de pago y conciliaciones.</p>
-            </div>
+          <div class="modulo-contenedor" style="padding:0;overflow:hidden;">
+            <iframe id="marco-corte-caja" title="Reporte de caja y movimientos" src="./corte-caja.html?integrado=1" loading="lazy" style="display:block;width:100%;height:850px;min-height:75vh;border:0;background:#0c1712;" referrerpolicy="same-origin"></iframe>
           </div>
+          <p style="margin-top:12px;font-size:13px;">Si necesitas imprimir el reporte, <a href="./corte-caja.html" target="_blank" rel="noopener">ábrelo en una pestaña independiente</a>.</p>
         </section>
 
         <section class="admin-seccion" id="seccion-reportes" data-titulo="Reportes" hidden>
