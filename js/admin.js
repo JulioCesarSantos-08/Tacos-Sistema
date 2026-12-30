@@ -1,3 +1,4 @@
+import { cargarAsistenciaHoy, iniciarAsistenciaHoy } from "./asistencia-hoy.js";
 import { iniciarNotificaciones } from './notificaciones.js';
 import { inicializarProductos } from "./admin/productos.js";
 import { inicializarMesas } from "./admin/mesas.js";
@@ -247,6 +248,10 @@ function navegarASeccion(seccion, actualizarHistorial = true) {
 
   cerrarMenu();
   window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (seccion === "asistencias") {
+    cargarAsistenciaHoy();
+  }
 
   if (seccion === "empleados") {
     cargarEmpleados();
@@ -1124,3 +1129,5 @@ async function iniciarAdministracion() {
 }
 
 iniciarAdministracion();
+
+ iniciarAsistenciaHoy();

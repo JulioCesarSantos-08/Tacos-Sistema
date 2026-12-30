@@ -448,7 +448,7 @@
                   <h2 class="tarjeta-titulo">Asistencias del personal</h2>
                   <p class="tarjeta-subtitulo">Control de entradas, salidas y horarios</p>
                 </div>
-                <span class="etiqueta-estado estado-advertencia">Próximamente</span>
+                <span class="etiqueta-estado">En vivo desde Firebase</span>
               </div>
 
               <div class="tarjeta-cuerpo">
@@ -597,12 +597,14 @@
             <span class="etiqueta-estado estado-advertencia">Próximamente</span>
           </div>
 
-          <div class="modulo-contenedor">
-            <div class="estado-vacio">
-              <span class="estado-vacio-icono">◷</span>
-              <strong>Espacio reservado para asistencias</strong>
-              <p>Este módulo utilizará el perfil de cada empleado para registrar automáticamente su nombre completo y vincular sus entradas y salidas.</p>
+                    <div class="modulo-contenedor" id="panelAsistenciaHoy" style="padding:20px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px">
+              <div><strong id="asistenciaFechaHoy">Asistencia de hoy</strong><p id="asistenciaEstadoHoy" style="margin:6px 0;color:#6b7280">Consultando datos...</p></div>
+              <button type="button" class="boton boton-primario" id="actualizarAsistenciaHoy">Actualizar</button>
             </div>
+            <div id="asistenciaTarjetasHoy" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:18px"></div>
+            <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th style="padding:12px">Empleado</th><th style="padding:12px">Rol</th><th style="padding:12px">Entrada</th><th style="padding:12px">Estado</th></tr></thead><tbody id="asistenciaFilasHoy"></tbody></table></div>
+            <p style="font-size:12px;color:#6b7280;margin-top:12px">Sin registro significa que no hay entrada registrada hoy; no implica necesariamente una falta. Se consideran empleados activos.</p>
           </div>
         </section>
 
