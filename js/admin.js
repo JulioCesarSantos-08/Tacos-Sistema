@@ -44,6 +44,7 @@ const SECCIONES = {
   productividad: "Productividad",
   asistencias: "Asistencias",
   productos: "Productos y precios",
+  'menu-publico': 'MenÃº pÃºblico y multimedia',
   inventario: "Inventario",
   caja: "Caja y movimientos",
   reportes: "Reportes",
