@@ -1,0 +1,25 @@
+import { db, auth } from './firebase.js';
+import { collection, doc, getDocs, setDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js';
+const CLOUD='qukvqqpy', PRESET='tacos_orientales_productos';
+const normalizar=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const $=id=>document.getElementById(id);
+const escapar=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nombres=["Tacos al pastor", "Tacos al pastor con queso", "Tacos al pastor con tortillinas", "Tacos al pastor con tortillinas y queso", "Alambre", "Vegetariano", "Albañil", "Gallito", "Especial", "Chuleta Suiza", "Tamborazo", "Submarino", "Pingüino", "Qué me vez", "Qué me notas", "Gringas", "Sincronizadas", "Quesadillas", "Queso natural", "Queso con chorizo", "Queso con champiñones", "Carne al pastor 1 kilo", "Carne al pastor tres cuartos de kilo", "Carne al pastor medio kilo", "Carne al pastor cuarto de kilo", "Agua de sabor", "Agua de sabor 1 litro", "Agua natural 600 ml", "Refresco", "Refresco 600 ml", "Refresco 3 litros"];
+let imagenes={},videos=[];
+function estado(s,error=false){$('mediaEstado').textContent=s;$('mediaEstado').style.color=error?'#c62d2d':'#166b40';}
+async function subir(file,video=false){
+ if(!file)throw Error('Selecciona un archivo.');
+ if(video?(!file.type.startsWith('video/')||file.size>25*1024*1024):(!file.type.startsWith('image/')||file.size>5*1024*1024))throw Error(video?'Video inválido o mayor a 25 MB.':'Imagen inválida o mayor a 5 MB.');
+ const data=new FormData();data.append('file',file);data.append('upload_preset',PRESET);data.append('folder',video?'tacos-orientales/videos-publicos':'tacos-orientales/menu-publico');
+ const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/${video?'video':'image'}/upload`,{method:'POST',body:data});const json=await res.json();if(!res.ok||!json.secure_url)throw Error(json.error?.message||'No se pudo subir a Cloudinary.');return json.secure_url;
+}
+function dibujar(){
+ $('mediaProductos').innerHTML=nombres.map(n=>{const id=normalizar(n),url=imagenes[id]?.url;return `<div class="media-fila"><div><strong>${escapar(n)}</strong><small>${url?'Foto personalizada activa':'Usa foto local si existe'}</small></div>${url?`<img src="${escapar(url)}" alt="" loading="lazy">`:''}<input type="file" accept="image/*" data-file="${escapar(id)}" aria-label="Fotografía de ${escapar(n)}"><button type="button" data-save="${escapar(id)}">Guardar</button>${url?`<button type="button" data-remove="${escapar(id)}">Quitar</button>`:''}</div>`}).join('');
+ $('mediaVideos').innerHTML=videos.map((v,i)=>`<div class="media-fila"><span>Video ${i+1}</span><video src="${escapar(v.url)}" muted playsinline controls preload="none" style="width:125px;max-height:90px"></video><button type="button" data-delete-video="${i}">Quitar</button></div>`).join('')||'<p>Sin videos promocionales.</p>';
+}
+async function cargar(){const [f,v]=await Promise.all([getDocs(collection(db,'menuPublicoImagenes')),getDocs(collection(db,'menuPublicoVideos'))]);imagenes=Object.fromEntries(f.docs.map(d=>[d.id,d.data()]));videos=v.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.orden??0)-(b.orden??0));dibujar();}
+export async function iniciarMenuPublico(){const host=$('mediaProductos');if(!host)return;try{await cargar();estado('Listo para administrar el menú QR.');}catch(e){estado('Error leyendo Firebase: '+e.message,true)}
+ host.addEventListener('click',async e=>{const btn=e.target.closest('button');if(!btn)return;const id=btn.dataset.save||btn.dataset.remove;if(!id)return;btn.disabled=true;try{if(btn.dataset.save){const input=Array.from(host.querySelectorAll('input[type=file]')).find(x=>x.dataset.file===id);const url=await subir(input?.files?.[0]);await setDoc(doc(db,'menuPublicoImagenes',id),{url,nombre:nombres.find(n=>normalizar(n)===id),actualizadoEn:serverTimestamp(),actualizadoPor:auth.currentUser?.uid||''});}else{if(!confirm('¿Quitar la foto personalizada y volver a la imagen local?'))return;await deleteDoc(doc(db,'menuPublicoImagenes',id));}await cargar();estado('Cambios guardados.');}catch(err){estado(err.message,true)}finally{btn.disabled=false}});
+ $('mediaSubirVideo').addEventListener('click',async()=>{const btn=$('mediaSubirVideo');btn.disabled=true;try{if(videos.length>=3)throw Error('Máximo tres videos. Quita uno primero.');const url=await subir($('mediaVideoArchivo').files?.[0],true);await setDoc(doc(db,'menuPublicoVideos',`video-${videos.length+1}`),{url,orden:videos.length,actualizadoEn:serverTimestamp()});await cargar();estado('Video publicado.');}catch(e){estado(e.message,true)}finally{btn.disabled=false}});
+ $('mediaVideos').addEventListener('click',async e=>{const i=e.target.closest('[data-delete-video]')?.dataset.deleteVideo;if(i===undefined)return;if(!confirm('¿Retirar este video del carrusel?'))return;try{await deleteDoc(doc(db,'menuPublicoVideos',videos[Number(i)].id));await cargar();estado('Video retirado.')}catch(e){estado(e.message,true)}});
+}

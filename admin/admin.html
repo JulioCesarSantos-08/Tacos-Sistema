@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="../css/productos-admin.css">
 
   <script type="module" src="../js/admin.js"></script>
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#06291c"><script type="module" src="../js/pwa.js"></script></head>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#06291c"><script type="module" src="../js/pwa.js"></script><link rel="stylesheet" href="../css/menu-publico-multimedia.css"></head>
 
 <body class="pagina-admin">
 
@@ -105,6 +105,7 @@
             <span>Productos y precios</span>
           </a>
 
+          <a href="#menu-publico" class="sidebar-enlace" data-seccion="menu-publico"><span class="sidebar-icono">▣</span><span>Menú público y multimedia</span></a>
           <a href="#inventario" class="sidebar-enlace" data-seccion="inventario">
             <span class="sidebar-icono">▥</span>
             <span>Inventario</span>
@@ -698,6 +699,7 @@
           </div>
         </section>
 
+        <section class="admin-seccion" id="seccion-menu-publico" data-titulo="Menú público y multimedia" hidden><h1>Menú público y multimedia</h1><p>Personaliza las fotografías del menú QR sin reemplazar los archivos originales. Los cambios se publican en Firebase.</p><div style="background:#fff;border-radius:16px;padding:18px;color:#13251b"><h2>Fotografías de artículos</h2><p id="mediaEstado" role="status">Cargando...</p><div id="mediaProductos"></div><h2>Videos promocionales (máximo 3)</h2><p>Sube videos MP4 o WebM de hasta 25 MB. Si el preset rechaza videos, debes habilitar video en Cloudinary.</p><input id="mediaVideoArchivo" type="file" accept="video/mp4,video/webm"><button type="button" id="mediaSubirVideo">Subir video</button><div id="mediaVideos"></div></div></section>
         <section class="admin-seccion" id="seccion-configuracion" data-titulo="Configuración" hidden>
           <div class="pagina-encabezado">
             <div>

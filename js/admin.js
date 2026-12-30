@@ -1,3 +1,4 @@
+import { iniciarMenuPublico } from './menu-publico-admin.js';
 import { cargarAsistenciaHoy, iniciarAsistenciaHoy } from "./asistencia-hoy.js";
 import { iniciarNotificaciones } from './notificaciones.js';
 import { inicializarProductos } from "./admin/productos.js";
@@ -1109,6 +1110,7 @@ async function iniciarAdministracion() {
     }
 
     cargarIdentidad();
+    iniciarMenuPublico().catch(error => console.warn("Menú público:", error));
     actualizarFechaEncabezado();
     configurarEventos(); iniciarNotificaciones();
 
